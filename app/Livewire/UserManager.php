@@ -98,7 +98,7 @@ class UserManager extends Component
 
         if ($this->editingId === Auth::id() && ! $this->isActive) {
             $this->error = 'No podés desactivar tu propio usuario.';
-            session()->flash('error', $this->error);
+            $this->dispatch('notify', type: 'error', message: $this->error);
 
             return;
         }
@@ -118,10 +118,10 @@ class UserManager extends Component
 
         if ($this->editingId !== null) {
             $user->update($data);
-            session()->flash('message', 'Usuario actualizado correctamente.');
+            $this->dispatch('notify', type: 'success', message: 'Usuario actualizado correctamente.');
         } else {
             User::create($data);
-            session()->flash('message', 'Usuario creado correctamente.');
+            $this->dispatch('notify', type: 'success', message: 'Usuario creado correctamente.');
         }
 
         $this->resetForm();
@@ -146,13 +146,14 @@ class UserManager extends Component
         Gate::authorize('delete', $user);
 
         if ($userId === Auth::id()) {
-            session()->flash('error', 'No podés eliminar tu propio usuario.');
+            $this->error = 'No podés eliminar tu propio usuario.';
+            $this->dispatch('notify', type: 'error', message: $this->error);
 
             return;
         }
 
         $user->delete();
-        session()->flash('message', 'Usuario eliminado.');
+        $this->dispatch('notify', type: 'success', message: 'Usuario eliminado.');
     }
 
     public function resetForm(): void

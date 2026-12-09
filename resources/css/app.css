@@ -1,19 +1,171 @@
+:root {
+    --ri-primary: #2f5fa8;
+    --ri-primary-dark: #1f3f73;
+    --ri-accent: #3fb6a8;
+    --ri-bg: #f3f5fa;
+    --ri-ink: #1e2430;
+    --ri-radius: 0.9rem;
+    --ri-shadow: 0 10px 30px -12px rgba(30, 36, 48, 0.18);
+    --bs-primary: var(--ri-primary);
+    --bs-primary-rgb: 47, 95, 168;
+}
+
 body {
-    background-color: #f5f6f8;
-    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--ri-bg);
+    color: var(--ri-ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-.navbar-brand {
+/* Navbar */
+.app-navbar {
+    background: linear-gradient(120deg, var(--ri-primary-dark), var(--ri-primary));
+    box-shadow: 0 6px 24px -10px rgba(20, 30, 60, 0.45);
+}
+
+.app-navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     font-weight: 700;
+    letter-spacing: 0.01em;
 }
 
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.6rem;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.app-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 500;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.user-chip {
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.3rem 0.8rem 0.3rem 0.3rem;
+    border-radius: 999px;
+    color: #fff;
+}
+
+.user-chip-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--ri-accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #0c2b27;
+}
+
+/* Layout */
 main.container {
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
+h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: var(--ri-radius);
+    box-shadow: var(--ri-shadow);
+}
+
+.card.text-decoration-none {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card.text-decoration-none:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px -14px rgba(30, 36, 48, 0.28);
+}
+
+.card.text-decoration-none .card-title {
+    color: var(--ri-ink);
+}
+
+/* Buttons */
 .btn {
     min-height: 44px;
+    border-radius: 0.6rem;
+    font-weight: 600;
+}
+
+.btn-sm {
+    min-height: 36px;
+    border-radius: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--ri-primary);
+    border-color: var(--ri-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--ri-primary-dark);
+    border-color: var(--ri-primary-dark);
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    border-radius: 0.6rem;
+    border-color: #d7dce5;
+    min-height: 44px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ri-primary);
+    box-shadow: 0 0 0 0.2rem rgba(47, 95, 168, 0.15);
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #44506b;
+}
+
+/* Table */
+.table {
+    border-radius: var(--ri-radius);
+    overflow: hidden;
+}
+
+.table thead.table-light th {
+    background-color: #eef1f8;
+    color: #44506b;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: none;
 }
 
 .table td,
@@ -21,6 +173,39 @@ main.container {
     vertical-align: middle;
 }
 
+.table-hover tbody tr:hover {
+    background-color: rgba(47, 95, 168, 0.05);
+}
+
+.badge {
+    font-weight: 600;
+    padding: 0.4em 0.75em;
+    border-radius: 999px;
+}
+
 .filter-bar {
     gap: 0.5rem;
+}
+
+/* Login screen */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at top left, #3b6bb0 0%, #1f3f73 45%, #152a4d 100%);
+}
+
+.login-card {
+    border: none;
+    border-radius: 1.2rem;
+    box-shadow: 0 30px 60px -20px rgba(10, 20, 40, 0.5);
+    overflow: hidden;
+}
+
+.login-card .brand-mark {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.1rem;
+    background: rgba(47, 95, 168, 0.12);
+    color: var(--ri-primary);
 }

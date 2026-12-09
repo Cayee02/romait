@@ -4,16 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ingresar — Roma IT</title>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="login-page">
     <div class="container py-5">
         <div class="row justify-content-center">
             <div class="col-12 col-sm-8 col-md-5">
-                <div class="card shadow-sm">
-                    <div class="card-body p-4">
-                        <h1 class="h4 mb-1 text-center">Roma IT</h1>
-                        <p class="text-muted text-center mb-4">Gestión de activos tecnológicos</p>
+                <div class="card login-card">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <span class="brand-mark d-inline-flex mb-3">RI</span>
+                            <h1 class="h4 mb-1">Roma IT</h1>
+                            <p class="text-muted mb-0">Gestión de activos tecnológicos</p>
+                        </div>
 
                         @if ($errors->any())
                             <div class="alert alert-danger" role="alert">

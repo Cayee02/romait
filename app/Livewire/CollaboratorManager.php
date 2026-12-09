@@ -110,10 +110,10 @@ class CollaboratorManager extends Component
 
         if ($this->editingId !== null) {
             $collaborator->update($data);
-            session()->flash('message', 'Colaborador actualizado correctamente.');
+            $this->dispatch('notify', type: 'success', message: 'Colaborador actualizado correctamente.');
         } else {
             Collaborator::create($data);
-            session()->flash('message', 'Colaborador creado correctamente.');
+            $this->dispatch('notify', type: 'success', message: 'Colaborador creado correctamente.');
         }
 
         $this->resetForm();
@@ -143,7 +143,7 @@ class CollaboratorManager extends Component
             'termination_date' => now()->toDateString(),
         ]);
 
-        session()->flash('message', 'Colaborador marcado como inactivo.');
+        $this->dispatch('notify', type: 'success', message: 'Colaborador marcado como inactivo.');
     }
 
     public function activate(int $collaboratorId): void
@@ -156,7 +156,7 @@ class CollaboratorManager extends Component
             'termination_date' => null,
         ]);
 
-        session()->flash('message', 'Colaborador activado.');
+        $this->dispatch('notify', type: 'success', message: 'Colaborador activado.');
     }
 
     public function resetForm(): void

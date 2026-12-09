@@ -82,10 +82,10 @@ class SectorManager extends Component
 
         if ($this->editingId !== null) {
             $sector->update($data);
-            session()->flash('message', 'Sector actualizado correctamente.');
+            $this->dispatch('notify', type: 'success', message: 'Sector actualizado correctamente.');
         } else {
             Sector::create($data);
-            session()->flash('message', 'Sector creado correctamente.');
+            $this->dispatch('notify', type: 'success', message: 'Sector creado correctamente.');
         }
 
         $this->resetForm();
@@ -108,7 +108,7 @@ class SectorManager extends Component
         Gate::authorize('update', $sector);
 
         $sector->update(['is_active' => ! $sector->is_active]);
-        session()->flash('message', $sector->is_active ? 'Sector activado.' : 'Sector desactivado.');
+        $this->dispatch('notify', type: 'success', message: $sector->is_active ? 'Sector activado.' : 'Sector desactivado.');
     }
 
     public function delete(int $sectorId): void
@@ -117,13 +117,13 @@ class SectorManager extends Component
 
         if (! Gate::allows('delete', $sector)) {
             $this->error = 'No se puede eliminar un sector con colaboradores asociados; desactivelo.';
-            session()->flash('error', $this->error);
+            $this->dispatch('notify', type: 'error', message: $this->error);
 
             return;
         }
 
         $sector->delete();
-        session()->flash('message', 'Sector eliminado.');
+        $this->dispatch('notify', type: 'success', message: 'Sector eliminado.');
     }
 
     public function resetForm(): void

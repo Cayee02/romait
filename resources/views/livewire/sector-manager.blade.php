@@ -1,8 +1,4 @@
 <div>
-    @if ($error)
-        <div class="alert alert-danger" role="alert">{{ $error }}</div>
-    @endif
-
     @can('create', App\Models\Sector::class)
         <div class="card shadow-sm mb-4">
             <div class="card-body">

@@ -5,13 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Roma IT Asset Manager')</title>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    @if (session('message') || session('error'))
+        <div id="server-flash" class="d-none"
+             data-type="{{ session('error') ? 'error' : 'success' }}"
+             data-message="{{ session('error') ?? session('message') }}"></div>
+    @endif
+
+    <nav class="navbar navbar-expand-lg navbar-dark app-navbar sticky-top">
         <div class="container-fluid">
-            <a class="navbar-brand" href="{{ route('home') }}">Roma IT</a>
+            <a class="navbar-brand" href="{{ route('home') }}">
+                <span class="brand-mark">RI</span>
+                <span class="brand-text">Roma IT</span>
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
                     aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
@@ -39,17 +50,20 @@
                     @endcan
                 </ul>
 
-                <div class="d-flex align-items-center gap-3 text-white-50">
-                    <span class="small d-none d-sm-inline">
-                        {{ Auth::user()->name }}
-                        @php
-                            $roles = ['admin' => 'Administrador', 'it_manager' => 'Responsable TI', 'viewer' => 'Consulta'];
-                        @endphp
-                        ({{ $roles[Auth::user()->role] ?? 'Consulta' }})
+                <div class="d-flex align-items-center gap-3">
+                    <span class="user-chip small d-none d-sm-inline-flex">
+                        <span class="user-chip-avatar">{{ mb_strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}</span>
+                        <span>
+                            {{ Auth::user()->name }}
+                            @php
+                                $roles = ['admin' => 'Administrador', 'it_manager' => 'Responsable TI', 'viewer' => 'Consulta'];
+                            @endphp
+                            <small class="d-block text-white-50">{{ $roles[Auth::user()->role] ?? 'Consulta' }}</small>
+                        </span>
                     </span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+                        <button type="submit" class="btn btn-outline-light btn-sm rounded-pill px-3">Salir</button>
                     </form>
                 </div>
             </div>
@@ -57,13 +71,6 @@
     </nav>
 
     <main class="container">
-        @if (session('message'))
-            <div class="alert alert-success mt-3" role="status">{{ session('message') }}</div>
-        @endif
-        @if (session('error'))
-            <div class="alert alert-danger mt-3" role="alert">{{ session('error') }}</div>
-        @endif
-
         @yield('content')
     </main>
 
