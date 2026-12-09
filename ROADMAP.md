@@ -12,13 +12,13 @@ Estados: ⬜ Pendiente · 🟡 En progreso · ✅ Verificado
 **Aceptación:** aplicación ejecutable y entorno documentado, sin módulos de negocio todavía.
 
 ## Fase 1 — Base, usuarios y administración
-- ⬜ Login y cierre de sesión.
-- ⬜ Usuarios internos y roles básicos.
-- ⬜ CRUD de sectores.
-- ⬜ CRUD de colaboradores.
-- ⬜ Estado activo/inactivo del colaborador.
-- ⬜ Búsqueda y filtros.
-- ⬜ Validaciones y permisos.
+- ✅ Login y cierre de sesión, con bloqueo de usuarios inactivos.
+- ✅ Usuarios internos y roles básicos (admin, it_manager, viewer) administrados solo por admin.
+- ✅ CRUD de sectores (alta, edición, cambio de estado y baja solo si no tiene colaboradores).
+- ✅ CRUD de colaboradores (sin eliminación física; baja lógica).
+- ✅ Estado activo/inactivo del colaborador con fecha de desvinculación.
+- ✅ Búsqueda, filtros y paginación en los tres listados.
+- ✅ Validaciones y permisos verificados en backend mediante policies.
 
 **Aceptación:** se pueden administrar usuarios autorizados, sectores y colaboradores.
 
