@@ -64,4 +64,20 @@ class UserManagementTest extends TestCase
         Livewire::test(UserManager::class)
             ->assertDontSee('Guardar usuario');
     }
+
+    public function test_the_first_admin_can_be_created_from_the_console(): void
+    {
+        $this->artisan('user:create', [
+            '--name' => 'Administrador Roma',
+            '--email' => 'admin@romait.test',
+            '--password' => 'clave-segura-123',
+            '--role' => 'admin',
+        ])->assertExitCode(0);
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'admin@romait.test',
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+    }
 }

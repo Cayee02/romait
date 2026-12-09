@@ -35,6 +35,7 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 9. **Roles aplicados en servidor.** `admin` gestiona usuarios, sectores y colaboradores; `it_manager` gestiona sectores y colaboradores pero no usuarios; `viewer` solo consulta. Las policies se comprueban explícitamente en cada acción de Livewire y en los controladores.
 10. **Baja lógica desde Fase 1.** Los colaboradores no se eliminan: se marcan inactivos guardando la fecha de desvinculación. Los sectores con colaboradores asociados no se eliminan; se desactivan. Un usuario no puede desactivarse a sí mismo.
 11. **Sectores inactivos.** No se ofrecen ni se aceptan al crear colaboradores (validación `exists` con `is_active`); sí se conservan en el selector al editar un colaborador histórico y en los filtros.
+12. **Usuario inicial por consola.** No se siembran credenciales. El primer usuario se crea con `php artisan user:create --name=... --email=... --password=... --role=admin`; la contraseña se hashea y se valida en el comando.
 
 ## Verificación de Fase 0
 
@@ -47,7 +48,8 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 
 - `php artisan migrate --force`: 3 migraciones nuevas aplicadas (`users.role/is_active`, `sectors`, `collaborators`).
 - `npm run build`: compilación de Bootstrap + Vite correcta.
-- `php artisan test --compact`: 21 pruebas, 66 aserciones, en verde (autenticación, permisos, CRUD, búsqueda/filtros, validaciones y baja lógica).
+- `php artisan test --compact`: 22 pruebas, 68 aserciones, en verde (autenticación, permisos, CRUD, búsqueda/filtros, validaciones, baja lógica y creación de usuarios por consola).
+- `php artisan user:create`: comando para crear el primer usuario sin sembrar credenciales en el repositorio.
 - `vendor/bin/pint --dirty --format agent`: estilo aplicado a los componentes Livewire.
 
 ## Pendientes de entorno (no bloquean Fase 0)
