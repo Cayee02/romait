@@ -1,0 +1,83 @@
+# Roadmap de desarrollo
+
+Estados: ⬜ Pendiente · 🟡 En progreso · ✅ Verificado
+
+## Fase 0 — Preparación
+- ⬜ Inspeccionar entorno y versiones.
+- ⬜ Crear proyecto/configuración base si todavía no existe.
+- ⬜ Confirmar conexión MySQL.
+- ⬜ Preparar repositorio y `.env.example`.
+- ⬜ Registrar decisiones técnicas.
+
+**Aceptación:** aplicación ejecutable y entorno documentado, sin módulos de negocio todavía.
+
+## Fase 1 — Base, usuarios y administración
+- ⬜ Login y cierre de sesión.
+- ⬜ Usuarios internos y roles básicos.
+- ⬜ CRUD de sectores.
+- ⬜ CRUD de colaboradores.
+- ⬜ Estado activo/inactivo del colaborador.
+- ⬜ Búsqueda y filtros.
+- ⬜ Validaciones y permisos.
+
+**Aceptación:** se pueden administrar usuarios autorizados, sectores y colaboradores.
+
+## Fase 2 — Registro de activos
+- ⬜ Categorías administrables.
+- ⬜ Alta, edición y detalle de activos.
+- ⬜ Código interno automático y único.
+- ⬜ Marca, modelo, serie, ubicación, observaciones.
+- ⬜ Estados: Disponible, Asignado, En reparación, Retirado.
+- ⬜ Filtros por categoría, estado y sector/responsable.
+- ⬜ Vista de activos disponibles.
+
+**Aceptación:** cada activo físico puede identificarse individualmente y consultarse sin duplicar registros.
+
+## Fase 3 — Asignaciones y devoluciones
+- ⬜ Asignar uno o varios activos a un colaborador.
+- ⬜ Confirmación de entrega.
+- ⬜ Comprobante imprimible de entrega.
+- ⬜ Devolver uno o varios activos.
+- ⬜ Registrar condición al devolver.
+- ⬜ Activo vuelve a Disponible solo tras confirmar recepción.
+- ⬜ Bloqueo de doble asignación.
+- ⬜ Historial por colaborador y por activo.
+- ⬜ Al desactivar colaborador, alerta de activos pendientes.
+
+**Aceptación:** ciclo completo de asignación/devolución probado y auditable.
+
+## Fase 4 — Importación inicial desde Excel
+- ⬜ Subir archivo XLSX.
+- ⬜ Leer columnas actuales.
+- ⬜ Previsualizar y validar filas.
+- ⬜ Detectar colaboradores repetidos, filas sin nombre y valores ambiguos.
+- ⬜ Permitir mapear/editar antes de importar.
+- ⬜ Crear colaboradores, sectores, categorías y registros preliminares.
+- ⬜ No generar asignaciones confirmadas sin validación humana.
+- ⬜ Reporte de importación y errores.
+
+**Aceptación:** Excel se importa con revisión, sin perder información ni asignar equipos a personas desconocidas.
+
+## Fase 5 — Panel e informes
+- ⬜ Dashboard de total de activos por estado.
+- ⬜ Activos asignados por sector.
+- ⬜ Activos por colaborador.
+- ⬜ Colaboradores con devoluciones pendientes.
+- ⬜ Historial de movimientos por período.
+- ⬜ Exportación CSV/XLSX y vista imprimible/PDF si resulta útil.
+
+**Aceptación:** administración puede conocer rápidamente disponibilidad y responsabilidad de cada activo.
+
+## Fase 6 — Auditoría, respaldo y puesta en producción
+- ⬜ Registro de acciones sensibles.
+- ⬜ Revisión de permisos.
+- ⬜ Pruebas de concurrencia en asignaciones.
+- ⬜ Backups y procedimiento de restauración.
+- ⬜ Configuración producción HTTPS.
+- ⬜ Prueba de aceptación con datos reales revisados.
+- ⬜ Manual breve para operador.
+
+**Aceptación:** sistema listo para uso interno y con procedimiento de recuperación.
+
+## Orden recomendado
+No comenzar por el dashboard ni por la importación. Primero construir el modelo correcto de activos, colaboradores y movimientos.
