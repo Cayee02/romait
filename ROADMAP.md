@@ -23,13 +23,14 @@ Estados: ⬜ Pendiente · 🟡 En progreso · ✅ Verificado
 **Aceptación:** se pueden administrar usuarios autorizados, sectores y colaboradores.
 
 ## Fase 2 — Registro de activos
-- ⬜ Categorías administrables.
-- ⬜ Alta, edición y detalle de activos.
-- ⬜ Código interno automático y único.
-- ⬜ Marca, modelo, serie, ubicación, observaciones.
-- ⬜ Estados: Disponible, Asignado, En reparación, Retirado.
-- ⬜ Filtros por categoría, estado y sector/responsable.
-- ⬜ Vista de activos disponibles.
+- ✅ Categorías administrables (CRUD, activar/desactivar, baja solo sin activos asociados).
+- ✅ Alta, edición y detalle (ficha) de activos.
+- ✅ Código interno automático y único (`ROMA-IT-000001`, generado con bloqueo transaccional).
+- ✅ Marca, modelo, serie, ubicación, observaciones (todos opcionales salvo categoría).
+- ✅ Estados: Disponible, Asignado, En reparación, Retirado. Alta siempre en Disponible; "Asignado" solo se fijará desde el módulo de asignaciones (Fase 3).
+- ✅ Filtros por categoría y estado; búsqueda por código/marca/modelo/serie.
+- ✅ Vista de activos disponibles (accesos directos desde el dashboard con `statusFilter` en la URL).
+- Pendiente de Fase 3: filtro/columna por sector o responsable (requiere el modelo de asignaciones).
 
 **Aceptación:** cada activo físico puede identificarse individualmente y consultarse sin duplicar registros.
 

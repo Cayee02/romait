@@ -36,6 +36,11 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 10. **Baja lógica desde Fase 1.** Los colaboradores no se eliminan: se marcan inactivos guardando la fecha de desvinculación. Los sectores con colaboradores asociados no se eliminan; se desactivan. Un usuario no puede desactivarse a sí mismo.
 11. **Sectores inactivos.** No se ofrecen ni se aceptan al crear colaboradores (validación `exists` con `is_active`); sí se conservan en el selector al editar un colaborador histórico y en los filtros.
 12. **Usuario inicial por consola.** No se siembran credenciales. El primer usuario se crea con `php artisan user:create --name=... --email=... --password=... --role=admin`; la contraseña se hashea y se valida en el comando.
+13. **Notificaciones con SweetAlert2 (post Fase 1).** Se reemplazaron las alertas Bootstrap planas y los `session()->flash()` por eventos Livewire (`$this->dispatch('notify', type:, message:)`) escuchados en `resources/js/app.js`, que muestran un toast. El `wire:confirm` nativo se sobreescribió con `Livewire.directive('confirm', ...)` para mostrar un diálogo SweetAlert2 en vez del `confirm()` del navegador; se usa `wire:confirm.danger="..."` para las acciones irreversibles (colores de alerta).
+14. **Interfaz renovada (post Fase 1).** Se quitó Tailwind recién reinstalado por Bootstrap puro con una paleta y tipografía propias (`Plus Jakarta Sans` vía Bunny Fonts) en `resources/css/app.css`: navbar con degradado, tarjetas con sombra, formularios y tablas con más aire. No se tocó la lógica de negocio.
+15. **Código interno de activos.** `Asset::nextInternalCode()` bloquea (`lockForUpdate`) la última fila de `assets` dentro de una transacción y genera `ROMA-IT-000001`, `ROMA-IT-000002`, etc. Es una medida suficiente para el volumen y la concurrencia real del equipo de TI interno; no protege la primera inserción en una tabla vacía ante una carrera exacta (caso extremo no realista en este contexto).
+16. **Estado "Asignado" reservado a la Fase 3.** El formulario de alta de activos siempre crea en estado Disponible; en edición se puede pasar manualmente a Disponible, En reparación o Retirado, pero no a Asignado (ese estado solo lo fijará el futuro módulo de asignaciones, para no contradecir la regla de no asignar sin una asignación real).
+17. **Baja lógica de activos y categorías.** Los activos nunca se eliminan: se "retiran" (estado Retirado, acción irreversible vía policy `retire`). Las categorías con activos asociados no pueden eliminarse, solo desactivarse.
 
 ## Verificación de Fase 0
 
@@ -51,6 +56,13 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 - `php artisan test --compact`: 22 pruebas, 68 aserciones, en verde (autenticación, permisos, CRUD, búsqueda/filtros, validaciones, baja lógica y creación de usuarios por consola).
 - `php artisan user:create`: comando para crear el primer usuario sin sembrar credenciales en el repositorio.
 - `vendor/bin/pint --dirty --format agent`: estilo aplicado a los componentes Livewire.
+
+## Verificación de Fase 2
+
+- `php artisan migrate --force`: migraciones de `asset_categories` y `assets` aplicadas.
+- `php artisan test --compact`: 33 pruebas, 113 aserciones, en verde (categorías, activos, código interno secuencial único, filtros, baja lógica/retiro, ficha detallada y permisos por rol).
+- `npm run build`: compilación correcta incluyendo SweetAlert2 en el bundle.
+- `vendor/bin/pint --dirty --format agent`: sin pendientes.
 
 ## Pendientes de entorno (no bloquean Fase 0)
 

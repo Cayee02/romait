@@ -43,6 +43,16 @@
                             <a class="nav-link {{ request()->routeIs('sectors.*') ? 'active' : '' }}" href="{{ route('sectors.index') }}">Sectores</a>
                         </li>
                     @endcan
+                    @can('viewAny', App\Models\AssetCategory::class)
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('asset-categories.*') ? 'active' : '' }}" href="{{ route('asset-categories.index') }}">Categorías</a>
+                        </li>
+                    @endcan
+                    @can('viewAny', App\Models\Asset::class)
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('assets.*') ? 'active' : '' }}" href="{{ route('assets.index') }}">Activos</a>
+                        </li>
+                    @endcan
                     @can('viewAny', App\Models\User::class)
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">Usuarios</a>

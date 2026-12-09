@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Asset;
+use App\Models\AssetCategory;
 use App\Models\Collaborator;
 use App\Models\Sector;
 use App\Models\User;
@@ -12,7 +14,12 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        return view('home');
+        return view('home', [
+            'totalAssets' => Asset::count(),
+            'availableAssets' => Asset::where('current_status', Asset::STATUS_AVAILABLE)->count(),
+            'assignedAssets' => Asset::where('current_status', Asset::STATUS_ASSIGNED)->count(),
+            'repairAssets' => Asset::where('current_status', Asset::STATUS_REPAIR)->count(),
+        ]);
     }
 
     public function collaborators(): View
@@ -27,6 +34,20 @@ class HomeController extends Controller
         Gate::authorize('viewAny', Sector::class);
 
         return view('sectors.index');
+    }
+
+    public function assetCategories(): View
+    {
+        Gate::authorize('viewAny', AssetCategory::class);
+
+        return view('asset-categories.index');
+    }
+
+    public function assets(): View
+    {
+        Gate::authorize('viewAny', Asset::class);
+
+        return view('assets.index');
     }
 
     public function users(): View

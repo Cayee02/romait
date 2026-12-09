@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AssetController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -15,5 +16,8 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/colaboradores', [HomeController::class, 'collaborators'])->name('collaborators.index');
     Route::get('/sectores', [HomeController::class, 'sectors'])->name('sectors.index');
+    Route::get('/categorias-activos', [HomeController::class, 'assetCategories'])->name('asset-categories.index');
+    Route::get('/activos', [HomeController::class, 'assets'])->name('assets.index');
+    Route::get('/activos/{asset}', [AssetController::class, 'show'])->name('assets.show');
     Route::get('/usuarios', [HomeController::class, 'users'])->name('users.index');
 });
