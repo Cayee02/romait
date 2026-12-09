@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'internal_code',
@@ -64,6 +66,24 @@ class Asset extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /** @return HasMany<AssignmentItem, $this> */
+    public function assignmentItems(): HasMany
+    {
+        return $this->hasMany(AssignmentItem::class);
+    }
+
+    /** @return HasOne<AssignmentItem, $this> */
+    public function currentAssignmentItem(): HasOne
+    {
+        return $this->hasOne(AssignmentItem::class)->whereNull('returned_at')->latestOfMany();
+    }
+
+    /** @return HasMany<AssetMovement, $this> */
+    public function movements(): HasMany
+    {
+        return $this->hasMany(AssetMovement::class)->latest('occurred_at');
     }
 
     /** @param Builder<Asset> $query */

@@ -12,7 +12,7 @@ class AssetController extends Controller
     {
         Gate::authorize('view', $asset);
 
-        $asset->load('category', 'createdBy');
+        $asset->load('category', 'createdBy', 'currentAssignmentItem.assignment.collaborator', 'currentAssignmentItem.assignment.sectorSnapshot', 'movements.performedBy');
 
         return view('assets.show', ['asset' => $asset]);
     }

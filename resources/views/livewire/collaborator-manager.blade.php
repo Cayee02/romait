@@ -93,9 +93,10 @@
                             <th>Legajo</th>
                             <th>Sector</th>
                             <th>Estado</th>
+                            <th>Pendientes</th>
                             @can('create', App\Models\Collaborator::class)
                                 <th class="text-end">Acciones</th>
-                            @endcanany
+                            @endcan
                         </tr>
                     </thead>
                     <tbody>
@@ -108,6 +109,13 @@
                                     <span class="badge {{ $collaborator->isActive() ? 'bg-success' : 'bg-secondary' }}">
                                         {{ $collaborator->isActive() ? 'Activo' : 'Inactivo' }}
                                     </span>
+                                </td>
+                                <td>
+                                    @if ($collaborator->pending_items_count > 0)
+                                        <span class="badge bg-warning text-dark">{{ $collaborator->pending_items_count }} sin devolver</span>
+                                    @else
+                                        <span class="text-muted small">—</span>
+                                    @endif
                                 </td>
                                 @can('create', App\Models\Collaborator::class)
                                     <td class="text-end">
@@ -130,11 +138,11 @@
                                             @endif
                                         </div>
                                     </td>
-                                @endcanany
+                                @endcan
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-muted py-4 text-center">No hay colaboradores para mostrar.</td>
+                                <td colspan="6" class="text-muted py-4 text-center">No hay colaboradores para mostrar.</td>
                             </tr>
                         @endforelse
                     </tbody>

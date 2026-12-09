@@ -58,6 +58,16 @@
                 </a>
             </div>
         @endcan
+        @can('viewAny', App\Models\Assignment::class)
+            <div class="col-12 col-md-4">
+                <a class="card text-decoration-none h-100" href="{{ route('assignments.index') }}">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Asignaciones</h2>
+                        <p class="card-text text-muted mb-0">Entregas, devoluciones y comprobantes.</p>
+                    </div>
+                </a>
+            </div>
+        @endcan
         @can('viewAny', App\Models\AssetCategory::class)
             <div class="col-12 col-md-4">
                 <a class="card text-decoration-none h-100" href="{{ route('asset-categories.index') }}">

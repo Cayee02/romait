@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Asset;
 use App\Models\AssetCategory;
+use App\Models\Assignment;
 use App\Models\Collaborator;
 use App\Models\Sector;
 use App\Models\User;
@@ -48,6 +49,13 @@ class HomeController extends Controller
         Gate::authorize('viewAny', Asset::class);
 
         return view('assets.index');
+    }
+
+    public function assignments(): View
+    {
+        Gate::authorize('viewAny', Assignment::class);
+
+        return view('assignments.index');
     }
 
     public function users(): View

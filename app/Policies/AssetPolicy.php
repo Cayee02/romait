@@ -32,7 +32,9 @@ class AssetPolicy
      */
     public function retire(User $user, Asset $asset): bool
     {
-        return $user->canManageCatalogs() && ! $asset->isRetired();
+        return $user->canManageCatalogs()
+            && ! $asset->isRetired()
+            && $asset->current_status !== Asset::STATUS_ASSIGNED;
     }
 
     public function delete(User $user, Asset $asset): bool

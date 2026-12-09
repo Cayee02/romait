@@ -41,6 +41,13 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 15. **Código interno de activos.** `Asset::nextInternalCode()` bloquea (`lockForUpdate`) la última fila de `assets` dentro de una transacción y genera `ROMA-IT-000001`, `ROMA-IT-000002`, etc. Es una medida suficiente para el volumen y la concurrencia real del equipo de TI interno; no protege la primera inserción en una tabla vacía ante una carrera exacta (caso extremo no realista en este contexto).
 16. **Estado "Asignado" reservado a la Fase 3.** El formulario de alta de activos siempre crea en estado Disponible; en edición se puede pasar manualmente a Disponible, En reparación o Retirado, pero no a Asignado (ese estado solo lo fijará el futuro módulo de asignaciones, para no contradecir la regla de no asignar sin una asignación real).
 17. **Baja lógica de activos y categorías.** Los activos nunca se eliminan: se "retiran" (estado Retirado, acción irreversible vía policy `retire`). Las categorías con activos asociados no pueden eliminarse, solo desactivarse.
+18. **Concurrencia en asignaciones (Fase 3).** `AssignmentManager::confirmAssign()` bloquea (`lockForUpdate`) las filas de `assets` seleccionadas dentro de una transacción y vuelve a comprobar que sigan en estado Disponible antes de crear la asignación; si alguna ya no lo está, se revierte todo y se informa cuál. Esto impide que dos usuarios asignen el mismo activo simultáneamente.
+19. **Sector histórico (snapshot).** `assignments.sector_id_snapshot` guarda el sector del colaborador al momento de la entrega. Si el colaborador cambia de sector después, las asignaciones anteriores no se modifican (regla 12 de docs/02).
+20. **Condición de devolución → estado del activo.** "Buen estado" libera el activo a Disponible; "Dañado", "Incompleto" y "Otro" lo envían a En reparación (no hay un mapeo automático a Retirado: esa decisión queda para el responsable TI desde el módulo de Activos).
+21. **Cierre de asignación.** Una asignación se marca `closed` únicamente cuando todos sus ítems tienen `returned_at`; una devolución parcial la mantiene `open`. No se vuelve a abrir una asignación cerrada.
+22. **Movimientos inmutables.** Cada alta, asignación, devolución, retiro o cambio manual de estado de un activo genera un registro en `asset_movements` (no se edita ni se borra desde la interfaz). Se muestran en la ficha del activo como historial.
+23. **No se puede retirar un activo asignado.** Debe devolverse primero (policy `AssetPolicy::retire`); tampoco se puede cambiar manualmente el estado de un activo asignado desde el formulario de edición (el selector de estado se deshabilita y el backend lo valida igual).
+24. **Comprobante imprimible.** Vista con layout propio (`layouts/print.blade.php`, sin navbar) y botón "Imprimir"; no requiere librerías adicionales de PDF en esta fase.
 
 ## Verificación de Fase 0
 
@@ -62,6 +69,13 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 - `php artisan migrate --force`: migraciones de `asset_categories` y `assets` aplicadas.
 - `php artisan test --compact`: 33 pruebas, 113 aserciones, en verde (categorías, activos, código interno secuencial único, filtros, baja lógica/retiro, ficha detallada y permisos por rol).
 - `npm run build`: compilación correcta incluyendo SweetAlert2 en el bundle.
+- `vendor/bin/pint --dirty --format agent`: sin pendientes.
+
+## Verificación de Fase 3
+
+- `php artisan migrate --force`: migraciones de `assignments`, `assignment_items` y `asset_movements` aplicadas.
+- `php artisan test --compact`: 46 pruebas, 155 aserciones, en verde (alta de asignación, bloqueo de doble asignación, validaciones, devolución total/parcial, mapeo de condición a estado, cierre de asignación, alerta de pendientes al desactivar colaborador, comprobante imprimible y permisos por rol).
+- `npm run build`: compilación correcta.
 - `vendor/bin/pint --dirty --format agent`: sin pendientes.
 
 ## Pendientes de entorno (no bloquean Fase 0)

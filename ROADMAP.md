@@ -35,15 +35,15 @@ Estados: ⬜ Pendiente · 🟡 En progreso · ✅ Verificado
 **Aceptación:** cada activo físico puede identificarse individualmente y consultarse sin duplicar registros.
 
 ## Fase 3 — Asignaciones y devoluciones
-- ⬜ Asignar uno o varios activos a un colaborador.
-- ⬜ Confirmación de entrega.
-- ⬜ Comprobante imprimible de entrega.
-- ⬜ Devolver uno o varios activos.
-- ⬜ Registrar condición al devolver.
-- ⬜ Activo vuelve a Disponible solo tras confirmar recepción.
-- ⬜ Bloqueo de doble asignación.
-- ⬜ Historial por colaborador y por activo.
-- ⬜ Al desactivar colaborador, alerta de activos pendientes.
+- ✅ Asignar uno o varios activos (disponibles) a un colaborador activo, con sector histórico (snapshot), responsable que entrega y observaciones.
+- ✅ Confirmación de entrega (diálogo SweetAlert) antes de registrar la asignación.
+- ✅ Comprobante imprimible de entrega (`/asignaciones/{id}/comprobante`).
+- ✅ Devolver uno o varios activos (total o parcial) con condición por activo (buen estado / dañado / incompleto / otro).
+- ✅ Registrar condición al devolver, receptor y observaciones.
+- ✅ El activo solo vuelve a Disponible si la condición es "buen estado"; si no, pasa a En reparación. Nunca cambia de estado hasta confirmar la devolución.
+- ✅ Bloqueo de doble asignación: transacción con `lockForUpdate` sobre los activos seleccionados antes de confirmar.
+- ✅ Historial inmutable por activo (`asset_movements`), visible en la ficha del activo.
+- ✅ Al desactivar colaborador, se muestra alerta con la cantidad de activos pendientes de devolución; nunca se liberan automáticamente (columna "Pendientes" en el listado de colaboradores).
 
 **Aceptación:** ciclo completo de asignación/devolución probado y auditable.
 

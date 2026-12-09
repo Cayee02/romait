@@ -63,7 +63,7 @@
                             <th>Estado</th>
                             @can('create', App\Models\Sector::class)
                                 <th class="text-end">Acciones</th>
-                            @endcanany
+                            @endcan
                         </tr>
                     </thead>
                     <tbody>
@@ -94,7 +94,7 @@
                                             @endcan
                                         </div>
                                     </td>
-                                @endcanany
+                                @endcan
                             </tr>
                         @empty
                             <tr>

@@ -60,13 +60,14 @@
             <div class="card shadow-sm mb-3">
                 <div class="card-body">
                     <h2 class="h6 text-muted mb-2">Responsable actual</h2>
-                    <p class="mb-0 text-muted">
-                        @if ($asset->current_status === 'assigned')
-                            Se mostrará aquí una vez implementadas las asignaciones.
-                        @else
-                            Sin asignar.
-                        @endif
-                    </p>
+                    @if ($asset->currentAssignmentItem)
+                        @php $currentItem = $asset->currentAssignmentItem; @endphp
+                        <p class="mb-1 fw-semibold">{{ $currentItem->assignment->collaborator->full_name }}</p>
+                        <p class="mb-1 text-muted small">{{ $currentItem->assignment->sectorSnapshot?->name ?? 'Sin sector' }}</p>
+                        <a href="{{ route('assignments.show', $currentItem->assignment) }}" class="small">Ver asignación #{{ $currentItem->assignment_id }}</a>
+                    @else
+                        <p class="mb-0 text-muted">Sin asignar.</p>
+                    @endif
                 </div>
             </div>
             <div class="card shadow-sm">
@@ -84,7 +85,25 @@
     <div class="card shadow-sm mt-3">
         <div class="card-body">
             <h2 class="h6 text-muted mb-2">Historial de movimientos</h2>
-            <p class="mb-0 text-muted">El historial de entregas, devoluciones y cambios de estado estará disponible cuando se implemente el módulo de asignaciones.</p>
+            @if ($asset->movements->isEmpty())
+                <p class="mb-0 text-muted">Todavía no hay movimientos registrados para este activo.</p>
+            @else
+                <ul class="list-unstyled mb-0">
+                    @foreach ($asset->movements as $movement)
+                        <li class="d-flex justify-content-between border-bottom py-2">
+                            <span>
+                                <strong>{{ App\Models\Asset::statusLabels()[$movement->to_status] ?? $movement->movement_type }}</strong>
+                                @if ($movement->from_status)
+                                    <span class="text-muted small">(desde {{ App\Models\Asset::statusLabels()[$movement->from_status] ?? $movement->from_status }})</span>
+                                @endif
+                                <br>
+                                <span class="text-muted small">Por {{ $movement->performedBy->name }}</span>
+                            </span>
+                            <span class="text-muted small text-end">{{ $movement->occurred_at->format('d/m/Y H:i') }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
     </div>
 @endsection

@@ -53,6 +53,11 @@
                             <a class="nav-link {{ request()->routeIs('assets.*') ? 'active' : '' }}" href="{{ route('assets.index') }}">Activos</a>
                         </li>
                     @endcan
+                    @can('viewAny', App\Models\Assignment::class)
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('assignments.*') ? 'active' : '' }}" href="{{ route('assignments.index') }}">Asignaciones</a>
+                        </li>
+                    @endcan
                     @can('viewAny', App\Models\User::class)
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">Usuarios</a>

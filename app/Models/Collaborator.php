@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 #[Fillable([
     'employee_code',
@@ -39,6 +41,18 @@ class Collaborator extends Model
         return $this->belongsTo(Sector::class);
     }
 
+    /** @return HasMany<Assignment, $this> */
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    /** @return HasManyThrough<AssignmentItem, Assignment, $this> */
+    public function assignmentItems(): HasManyThrough
+    {
+        return $this->hasManyThrough(AssignmentItem::class, Assignment::class);
+    }
+
     /** @param Builder<Collaborator> $query */
     public function scopeActive(Builder $query): void
     {
@@ -54,5 +68,10 @@ class Collaborator extends Model
     public function isActive(): bool
     {
         return $this->status === 'active';
+    }
+
+    public function pendingReturnsCount(): int
+    {
+        return $this->assignmentItems()->whereNull('returned_at')->count();
     }
 }

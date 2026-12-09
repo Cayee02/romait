@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Livewire\SectorManager;
 use App\Models\Asset;
 use App\Models\AssetCategory;
+use App\Models\Assignment;
 use App\Models\Sector;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -25,11 +26,13 @@ class AuthorizationTest extends TestCase
         $this->get('/colaboradores')->assertOk();
         $this->get('/categorias-activos')->assertOk();
         $this->get('/activos')->assertOk();
+        $this->get('/asignaciones')->assertOk();
         $this->get('/usuarios')->assertForbidden();
 
         $this->assertFalse(Gate::forUser($viewer)->allows('create', Sector::class));
         $this->assertFalse(Gate::forUser($viewer)->allows('create', AssetCategory::class));
         $this->assertFalse(Gate::forUser($viewer)->allows('create', Asset::class));
+        $this->assertFalse(Gate::forUser($viewer)->allows('create', Assignment::class));
         $this->assertFalse(Gate::forUser($viewer)->allows('create', User::class));
     }
 
@@ -42,11 +45,13 @@ class AuthorizationTest extends TestCase
         $this->get('/colaboradores')->assertOk();
         $this->get('/categorias-activos')->assertOk();
         $this->get('/activos')->assertOk();
+        $this->get('/asignaciones')->assertOk();
         $this->get('/usuarios')->assertForbidden();
 
         $this->assertTrue(Gate::forUser($manager)->allows('create', Sector::class));
         $this->assertTrue(Gate::forUser($manager)->allows('create', AssetCategory::class));
         $this->assertTrue(Gate::forUser($manager)->allows('create', Asset::class));
+        $this->assertTrue(Gate::forUser($manager)->allows('create', Assignment::class));
         $this->assertFalse(Gate::forUser($manager)->allows('create', User::class));
     }
 
@@ -59,11 +64,13 @@ class AuthorizationTest extends TestCase
         $this->get('/colaboradores')->assertOk();
         $this->get('/categorias-activos')->assertOk();
         $this->get('/activos')->assertOk();
+        $this->get('/asignaciones')->assertOk();
         $this->get('/usuarios')->assertOk();
 
         $this->assertTrue(Gate::forUser($admin)->allows('create', Sector::class));
         $this->assertTrue(Gate::forUser($admin)->allows('create', AssetCategory::class));
         $this->assertTrue(Gate::forUser($admin)->allows('create', Asset::class));
+        $this->assertTrue(Gate::forUser($admin)->allows('create', Assignment::class));
         $this->assertTrue(Gate::forUser($admin)->allows('create', User::class));
     }
 

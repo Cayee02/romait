@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Asset;
 use App\Models\AssetCategory;
+use App\Models\AssetMovement;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -127,8 +128,31 @@ class AssetManager extends Component
         ];
 
         if ($this->editingId !== null) {
+            if ($asset->current_status === Asset::STATUS_ASSIGNED && $validated['currentStatus'] !== Asset::STATUS_ASSIGNED) {
+                $this->error = 'No podés cambiar el estado de un activo asignado; usá el módulo de asignaciones.';
+                $this->dispatch('notify', type: 'error', message: $this->error);
+
+                return;
+            }
+
             $data['current_status'] = $validated['currentStatus'];
-            $asset->update($data);
+            $previousStatus = $asset->current_status;
+
+            DB::transaction(function () use ($asset, $data, $previousStatus): void {
+                $asset->update($data);
+
+                if ($data['current_status'] !== $previousStatus) {
+                    AssetMovement::create([
+                        'asset_id' => $asset->id,
+                        'movement_type' => AssetMovement::TYPE_ADJUSTED,
+                        'from_status' => $previousStatus,
+                        'to_status' => $data['current_status'],
+                        'performed_by' => Auth::id(),
+                        'occurred_at' => now(),
+                    ]);
+                }
+            });
+
             $this->dispatch('notify', type: 'success', message: 'Activo actualizado correctamente.');
         } else {
             DB::transaction(function () use ($data): void {
@@ -136,7 +160,15 @@ class AssetManager extends Component
                 $data['current_status'] = Asset::STATUS_AVAILABLE;
                 $data['created_by'] = Auth::id();
 
-                Asset::create($data);
+                $asset = Asset::create($data);
+
+                AssetMovement::create([
+                    'asset_id' => $asset->id,
+                    'movement_type' => AssetMovement::TYPE_REGISTERED,
+                    'to_status' => Asset::STATUS_AVAILABLE,
+                    'performed_by' => Auth::id(),
+                    'occurred_at' => now(),
+                ]);
             });
 
             $this->dispatch('notify', type: 'success', message: 'Activo creado correctamente.');
@@ -167,13 +199,29 @@ class AssetManager extends Component
         $asset = Asset::findOrFail($assetId);
 
         if (! Gate::allows('retire', $asset)) {
-            $this->error = 'Este activo ya está retirado.';
+            $this->error = $asset->current_status === Asset::STATUS_ASSIGNED
+                ? 'No se puede retirar un activo asignado; registrá su devolución primero.'
+                : 'Este activo ya está retirado.';
             $this->dispatch('notify', type: 'error', message: $this->error);
 
             return;
         }
 
-        $asset->update(['current_status' => Asset::STATUS_RETIRED]);
+        $previousStatus = $asset->current_status;
+
+        DB::transaction(function () use ($asset, $previousStatus): void {
+            $asset->update(['current_status' => Asset::STATUS_RETIRED]);
+
+            AssetMovement::create([
+                'asset_id' => $asset->id,
+                'movement_type' => AssetMovement::TYPE_RETIRED,
+                'from_status' => $previousStatus,
+                'to_status' => Asset::STATUS_RETIRED,
+                'performed_by' => Auth::id(),
+                'occurred_at' => now(),
+            ]);
+        });
+
         $this->dispatch('notify', type: 'success', message: 'Activo retirado.');
     }
 

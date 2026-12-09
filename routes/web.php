@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AssetController;
+use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -19,5 +20,8 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/categorias-activos', [HomeController::class, 'assetCategories'])->name('asset-categories.index');
     Route::get('/activos', [HomeController::class, 'assets'])->name('assets.index');
     Route::get('/activos/{asset}', [AssetController::class, 'show'])->name('assets.show');
+    Route::get('/asignaciones', [HomeController::class, 'assignments'])->name('assignments.index');
+    Route::get('/asignaciones/{assignment}', [AssignmentController::class, 'show'])->name('assignments.show');
+    Route::get('/asignaciones/{assignment}/comprobante', [AssignmentController::class, 'receipt'])->name('assignments.receipt');
     Route::get('/usuarios', [HomeController::class, 'users'])->name('users.index');
 });

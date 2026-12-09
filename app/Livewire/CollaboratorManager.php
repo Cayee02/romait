@@ -138,12 +138,18 @@ class CollaboratorManager extends Component
         $collaborator = Collaborator::findOrFail($collaboratorId);
         Gate::authorize('deactivate', $collaborator);
 
+        $pending = $collaborator->pendingReturnsCount();
+
         $collaborator->update([
             'status' => 'inactive',
             'termination_date' => now()->toDateString(),
         ]);
 
-        $this->dispatch('notify', type: 'success', message: 'Colaborador marcado como inactivo.');
+        if ($pending > 0) {
+            $this->dispatch('notify', type: 'warning', message: "Colaborador desactivado. Tiene {$pending} activo(s) sin devolver: registrá la devolución desde Asignaciones.");
+        } else {
+            $this->dispatch('notify', type: 'success', message: 'Colaborador marcado como inactivo.');
+        }
     }
 
     public function activate(int $collaboratorId): void
@@ -169,6 +175,7 @@ class CollaboratorManager extends Component
     {
         $collaborators = Collaborator::query()
             ->with('sector')
+            ->withCount(['assignmentItems as pending_items_count' => fn ($query) => $query->whereNull('returned_at')])
             ->when($this->search !== '', function ($query): void {
                 $query->where(function ($query): void {
                     $query->where('full_name', 'like', '%'.$this->search.'%')
