@@ -3,11 +3,11 @@
 Estados: ⬜ Pendiente · 🟡 En progreso · ✅ Verificado
 
 ## Fase 0 — Preparación
-- ⬜ Inspeccionar entorno y versiones.
-- ⬜ Crear proyecto/configuración base si todavía no existe.
-- ⬜ Confirmar conexión MySQL.
-- ⬜ Preparar repositorio y `.env.example`.
-- ⬜ Registrar decisiones técnicas.
+- ✅ Inspeccionar entorno y versiones: PHP 8.3.36, Composer 2.10.3, MySQL 8.4.3, Laravel 13.46.0.
+- ✅ Crear proyecto/configuración base: scaffold Laravel 13 + Laravel Boost 2.11.1, sin módulos de negocio.
+- ✅ Confirmar conexión MySQL: migraciones base aplicadas en `roma_it`, verificadas con `db:show`.
+- ✅ Preparar repositorio y `.env.example`: Git inicializado, `.env.example` configurado para MySQL, `.env` ignorado.
+- ✅ Registrar decisiones técnicas: `docs/10-DECISIONES-TECNICAS.md`.
 
 **Aceptación:** aplicación ejecutable y entorno documentado, sin módulos de negocio todavía.
 
