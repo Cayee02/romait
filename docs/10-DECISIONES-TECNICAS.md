@@ -55,6 +55,10 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 29. **Duplicados: se avisa, no se bloquea.** Antes de crear un colaborador o sector nuevo, la UI muestra una advertencia si ya existe uno con el mismo nombre (comparación case-insensitive), pero el responsable TI puede confirmar igual la creación si corresponde a una persona distinta. Para sectores, se usa `firstOrCreate` por nombre exacto al confirmar, evitando duplicar el mismo sector si varias filas del mismo lote lo repiten.
 30. **Sin asignaciones automáticas desde la importación.** Un activo importado para un colaborador identificado en la planilla se crea en estado Disponible con una nota ("Según la planilla, en uso por…, pendiente de verificación física y asignación formal"), nunca con una `Assignment` creada automáticamente, para no fabricar historial de entregas que no fue confirmado por una persona.
 31. **Cancelar no modifica datos.** Cancelar un lote en revisión borra el archivo subido de `storage/app/private/imports` y marca el lote `cancelled`; las filas/ítems quedan como registro de auditoría, pero no se tocan colaboradores, sectores ni activos.
+32. **Permiso de usuario inicial corregido.** El único usuario sembrado por el scaffold (`test@example.com`, creado por `DatabaseSeeder`) tenía rol `viewer` por defecto, lo que ocultaba los botones de alta/edición en Sectores/Colaboradores/Categorías/Activos (comportamiento correcto de permisos, no un bug de CRUD). Se promovió ese usuario a `admin` en la base local. Recordatorio: `php artisan user:create` por defecto crea con `--role=viewer`; para administrar el sistema debe indicarse explícitamente `--role=admin` o `--role=it_manager`.
+33. **Informes sin policy dedicada (Fase 5).** `/informes` y sus exportaciones están disponibles para cualquier usuario autenticado (incluido `viewer`), ya que el PRD define "Consulta/Auditoría: consulta datos e historial sin modificar." No se creó una policy `Report` porque no hay un modelo Eloquent "Informe"; el acceso de solo lectura ya está garantizado por los Gates de cada módulo subyacente (los datos mostrados son los mismos que ya puede ver en Activos/Asignaciones/Colaboradores).
+34. **Exportación con PhpSpreadsheet, sin PDF dedicado.** Se reutilizó `phpoffice/phpspreadsheet` (ya instalado en Fase 4) para CSV y XLSX de cualquier informe, generados con los filtros activos vía `response()->streamDownload()`. La "vista imprimible" reutiliza `layouts/print.blade.php` (Fase 3); no se agregó una librería de PDF porque el botón "Imprimir → Guardar como PDF" del navegador cubre ese caso sin sumar una dependencia nueva.
+35. **"Asignados por sector" y "Últimos movimientos" calculados en vivo.** El dashboard nunca hardcodea métricas: todas las tarjetas, el agrupamiento por sector y el listado de movimientos recientes se calculan con consultas reales en `HomeController@index` en cada carga.
 
 ## Verificación de Fase 0
 
@@ -92,6 +96,11 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 - `php artisan test --compact`: 61 pruebas, 216 aserciones, en verde (parser unitario, subida y validación de estructura, confirmación con creación real de colaboradores/sectores/activos, fila sin usuario, bloqueo por filas sin resolver, valores ambiguos, cancelación sin efectos, aviso de duplicados sin bloqueo, reutilización de sector entre filas, y permisos por rol).
 - `npm run build` y `vendor/bin/pint --dirty --format agent`: sin pendientes.
 - El Excel original en `importacion/` no se modificó ni se borró.
+
+## Verificación de Fase 5
+
+- `php artisan test --compact`: 73 pruebas, 248 aserciones, en verde (conteos reales del dashboard, agrupación por sector, alertas de pendientes, filtros de los tres informes, exportación CSV/XLSX descargable, vista imprimible y acceso de solo lectura para el rol Consulta).
+- `npm run build` y `vendor/bin/pint --dirty --format agent`: sin pendientes.
 
 ## Pendientes de entorno (no bloquean Fase 0)
 

@@ -60,12 +60,14 @@ Estados: ⬜ Pendiente · 🟡 En progreso · ✅ Verificado
 **Aceptación:** Excel se importa con revisión, sin perder información ni asignar equipos a personas desconocidas.
 
 ## Fase 5 — Panel e informes
-- ⬜ Dashboard de total de activos por estado.
-- ⬜ Activos asignados por sector.
-- ⬜ Activos por colaborador.
-- ⬜ Colaboradores con devoluciones pendientes.
-- ⬜ Historial de movimientos por período.
-- ⬜ Exportación CSV/XLSX y vista imprimible/PDF si resulta útil.
+- ✅ Dashboard con total de activos por estado (disponible/asignado/en reparación/retirado), colaboradores activos y devoluciones pendientes, con accesos directos filtrados.
+- ✅ Activos asignados por sector (tarjeta "Asignados por sector" en el dashboard, calculada en tiempo real).
+- ✅ Informe de activos (filtros: categoría, estado, sector del responsable actual, período de alta).
+- ✅ Informe de asignaciones (filtros: sector, colaborador, estado abierta/cerrada, período de entrega).
+- ✅ Informe de devoluciones pendientes por colaborador (filtros: sector, búsqueda por nombre).
+- ✅ Últimos movimientos y alerta de colaboradores inactivos con equipos sin devolver en el dashboard.
+- ✅ Exportación a CSV y XLSX de cualquier informe con los filtros aplicados.
+- ✅ Vista imprimible de cada informe (sin PDF dedicado: la vista de impresión del navegador cubre ese caso sin agregar una librería adicional).
 
 **Aceptación:** administración puede conocer rápidamente disponibilidad y responsabilidad de cada activo.
 
