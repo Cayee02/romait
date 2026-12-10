@@ -1,3 +1,5 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
 :root {
     --navy-950: #050e1f;
     --navy-900: #0a1930;
@@ -338,13 +340,52 @@ h1, h2, h3, h4 {
 }
 
 .login-visual {
-    background: radial-gradient(circle at 20% 20%, var(--navy-700) 0%, var(--navy-900) 55%, var(--navy-950) 100%);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(195deg, var(--navy-700) 0%, var(--navy-900) 50%, var(--navy-950) 100%);
     color: #fff;
     min-height: 100vh;
-    padding: 3rem;
+    padding: 3.5rem 3.5rem 3rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.login-visual::before,
+.login-visual::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    z-index: -2;
+    filter: blur(10px);
+}
+
+.login-visual::before {
+    width: 26rem;
+    height: 26rem;
+    top: -9rem;
+    right: -8rem;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.28) 0%, rgba(45, 212, 191, 0) 70%);
+}
+
+.login-visual::after {
+    width: 22rem;
+    height: 22rem;
+    bottom: -8rem;
+    left: -6rem;
+    background: radial-gradient(circle, rgba(31, 99, 161, 0.5) 0%, rgba(31, 99, 161, 0) 70%);
+}
+
+.login-visual-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.5;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.1));
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.1));
 }
 
 .login-visual .brand-mark {
@@ -363,16 +404,32 @@ h1, h2, h3, h4 {
 
 .login-visual .login-feature {
     display: flex;
-    gap: 0.8rem;
-    align-items: flex-start;
-    color: rgba(255, 255, 255, 0.82);
-    margin-bottom: 1rem;
+    gap: 0.9rem;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 1.15rem;
 }
 
-.login-visual .login-feature i {
+.login-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex-shrink: 0;
+    border-radius: 0.7rem;
+    background: rgba(45, 212, 191, 0.12);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+}
+
+.login-feature-icon i {
     color: var(--accent);
-    font-size: 1.2rem;
-    margin-top: 0.1rem;
+    font-size: 1.1rem;
+}
+
+.login-visual .login-feature span {
+    font-size: 0.95rem;
+    line-height: 1.35;
 }
 
 .login-form-side {
@@ -386,5 +443,39 @@ h1, h2, h3, h4 {
 
 .login-card {
     width: 100%;
-    max-width: 380px;
+    max-width: 420px;
+}
+
+.login-card .input-group .input-group-text {
+    border-right: none;
+}
+
+.login-card .input-group .form-control {
+    border-left: none;
+}
+
+.login-card .input-group .form-control:focus {
+    box-shadow: none;
+}
+
+.login-card .input-group:focus-within {
+    border-radius: 0.6rem;
+    box-shadow: 0 0 0 0.2rem rgba(22, 53, 92, 0.15);
+}
+
+.login-card .input-group:focus-within .input-group-text,
+.login-card .input-group:focus-within .form-control {
+    border-color: var(--ri-primary);
+}
+
+.login-card .btn-primary {
+    background: linear-gradient(135deg, var(--ri-primary), var(--navy-900));
+    border: none;
+    box-shadow: 0 10px 22px -8px rgba(10, 25, 48, 0.55);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-card .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px -8px rgba(10, 25, 48, 0.6);
 }

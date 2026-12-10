@@ -12,6 +12,8 @@
 <body>
     <div class="login-page row g-0">
         <div class="col-lg-6 d-none d-lg-flex login-visual">
+            <div class="login-visual-pattern"></div>
+
             <div>
                 <span class="brand-mark d-inline-flex mb-4">RI</span>
                 <h1 class="h2 fw-bold mb-2">Roma IT Asset Manager</h1>
@@ -20,15 +22,15 @@
 
             <div>
                 <div class="login-feature">
-                    <i class="bi bi-laptop"></i>
+                    <span class="login-feature-icon"><i class="bi bi-laptop"></i></span>
                     <span>Un registro individual por cada equipo, con código interno único.</span>
                 </div>
                 <div class="login-feature">
-                    <i class="bi bi-arrow-left-right"></i>
+                    <span class="login-feature-icon"><i class="bi bi-arrow-left-right"></i></span>
                     <span>Asignaciones y devoluciones trazables, con comprobante imprimible.</span>
                 </div>
                 <div class="login-feature">
-                    <i class="bi bi-bar-chart-line"></i>
+                    <span class="login-feature-icon"><i class="bi bi-bar-chart-line"></i></span>
                     <span>Informes en tiempo real, exportables a CSV y XLSX.</span>
                 </div>
             </div>
@@ -77,6 +79,11 @@
                         <i class="bi bi-box-arrow-in-right"></i> Ingresar
                     </button>
                 </form>
+
+                <p class="text-center text-muted small mt-4 mb-0">
+                    <i class="bi bi-shield-check me-1"></i>
+                    ¿No podés ingresar? Contactá al administrador del sistema.
+                </p>
             </div>
         </div>
     </div>

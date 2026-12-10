@@ -1,4 +1,3 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
 import * as bootstrap from 'bootstrap';
 import Swal from 'sweetalert2';
 
@@ -46,7 +45,7 @@ document.addEventListener('livewire:init', () => {
                 showCancelButton: true,
                 confirmButtonText: 'Sí, continuar',
                 cancelButtonText: 'Cancelar',
-                confirmButtonColor: isDanger ? '#dc3545' : '#2f5fa8',
+                confirmButtonColor: isDanger ? '#dc3545' : '#16355c',
                 cancelButtonColor: '#6c757d',
                 reverseButtons: true,
                 focusCancel: true,
