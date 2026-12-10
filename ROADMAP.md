@@ -48,14 +48,14 @@ Estados: ⬜ Pendiente · 🟡 En progreso · ✅ Verificado
 **Aceptación:** ciclo completo de asignación/devolución probado y auditable.
 
 ## Fase 4 — Importación inicial desde Excel
-- ⬜ Subir archivo XLSX.
-- ⬜ Leer columnas actuales.
-- ⬜ Previsualizar y validar filas.
-- ⬜ Detectar colaboradores repetidos, filas sin nombre y valores ambiguos.
-- ⬜ Permitir mapear/editar antes de importar.
-- ⬜ Crear colaboradores, sectores, categorías y registros preliminares.
-- ⬜ No generar asignaciones confirmadas sin validación humana.
-- ⬜ Reporte de importación y errores.
+- ✅ Subir archivo XLSX (validado por extensión, MIME y tamaño; sin ejecutar fórmulas).
+- ✅ Leer columnas actuales (Usuario, Sector, Notebook, Mouse, Teclado, Monitor, Impresora, Celular/Ramal corporativo, Otros), tolerando variantes de encabezado.
+- ✅ Previsualizar y validar fila por fila antes de confirmar.
+- ✅ Detectar posibles colaboradores/sectores duplicados (aviso, no bloqueo), filas sin nombre de usuario y valores ambiguos como "II" (bloquean la confirmación hasta resolverse).
+- ✅ Permitir, por cada fila: usar o crear colaborador, usar/crear/dejar pendiente el sector; por cada equipo: crear activo individual, dejar como nota pendiente, u omitir con motivo. "Otros" nunca se divide automáticamente.
+- ✅ Crear colaboradores, sectores, categorías y activos reales solo al confirmar, tras la revisión humana completa.
+- ✅ No se generan asignaciones: los activos importados quedan Disponibles con una nota de origen (colaborador según planilla, pendiente de verificación física y asignación formal).
+- ✅ Reporte de importación (contadores de colaboradores/activos creados, notas pendientes y omitidos) persistido en el lote.
 
 **Aceptación:** Excel se importa con revisión, sin perder información ni asignar equipos a personas desconocidas.
 

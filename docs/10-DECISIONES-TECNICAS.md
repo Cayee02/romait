@@ -48,6 +48,13 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 22. **Movimientos inmutables.** Cada alta, asignación, devolución, retiro o cambio manual de estado de un activo genera un registro en `asset_movements` (no se edita ni se borra desde la interfaz). Se muestran en la ficha del activo como historial.
 23. **No se puede retirar un activo asignado.** Debe devolverse primero (policy `AssetPolicy::retire`); tampoco se puede cambiar manualmente el estado de un activo asignado desde el formulario de edición (el selector de estado se deshabilita y el backend lo valida igual).
 24. **Comprobante imprimible.** Vista con layout propio (`layouts/print.blade.php`, sin navbar) y botón "Imprimir"; no requiere librerías adicionales de PDF en esta fase.
+25. **Importación con PhpSpreadsheet (Fase 4).** Se usa `phpoffice/phpspreadsheet` directamente (no Laravel Excel) para controlar exactamente qué se lee. `ExcelImportParser` carga el XLSX con `setReadDataOnly(true)` y lee valores crudos (`getValue()`/`toArray()` sin `calculateFormulas`), evitando ejecutar fórmulas del archivo. Los encabezados se normalizan (sin acentos, minúsculas, espacios colapsados) y se toleran variantes como "Celular Coorporativo"/"Celular Corporativo".
+26. **Modelo de importación en 3 tablas.** `import_batches` (el lote y su resultado), `import_rows` (una fila del Excel con sus decisiones de colaborador/sector) e `import_row_items` (cada equipo detectado en la fila, con su propia decisión: crear activo, nota pendiente u omitir). Nada se crea en las tablas de negocio hasta confirmar.
+27. **División automática solo en columnas de dispositivo.** Las celdas de Notebook/Mouse/Teclado/Monitor/Impresora/Celular/Ramal se separan por coma en activos candidatos individuales. La columna "Otros" nunca se divide automáticamente (se conserva como un único texto); el responsable TI puede omitirla o dejarla como nota pendiente, pero no se infiere su contenido.
+28. **Valores ambiguos.** Se marca `is_ambiguous` en valores como "II", "N/A", "S/D", "-", "?" (lista cerrada y documentada, no heurística de IA). Un ítem ambiguo exige una decisión explícita (crear, nota u omitir con motivo) antes de poder confirmar el lote; nunca se importa automáticamente.
+29. **Duplicados: se avisa, no se bloquea.** Antes de crear un colaborador o sector nuevo, la UI muestra una advertencia si ya existe uno con el mismo nombre (comparación case-insensitive), pero el responsable TI puede confirmar igual la creación si corresponde a una persona distinta. Para sectores, se usa `firstOrCreate` por nombre exacto al confirmar, evitando duplicar el mismo sector si varias filas del mismo lote lo repiten.
+30. **Sin asignaciones automáticas desde la importación.** Un activo importado para un colaborador identificado en la planilla se crea en estado Disponible con una nota ("Según la planilla, en uso por…, pendiente de verificación física y asignación formal"), nunca con una `Assignment` creada automáticamente, para no fabricar historial de entregas que no fue confirmado por una persona.
+31. **Cancelar no modifica datos.** Cancelar un lote en revisión borra el archivo subido de `storage/app/private/imports` y marca el lote `cancelled`; las filas/ítems quedan como registro de auditoría, pero no se tocan colaboradores, sectores ni activos.
 
 ## Verificación de Fase 0
 
@@ -77,6 +84,14 @@ La documentación oficial de Laravel 13 indica PHP mínimo 8.3, por lo que el en
 - `php artisan test --compact`: 46 pruebas, 155 aserciones, en verde (alta de asignación, bloqueo de doble asignación, validaciones, devolución total/parcial, mapeo de condición a estado, cierre de asignación, alerta de pendientes al desactivar colaborador, comprobante imprimible y permisos por rol).
 - `npm run build`: compilación correcta.
 - `vendor/bin/pint --dirty --format agent`: sin pendientes.
+
+## Verificación de Fase 4
+
+- `php artisan migrate --force`: migraciones de `import_batches`, `import_rows` e `import_row_items` aplicadas.
+- Parser verificado contra el archivo real `importacion/Equipos Roma Diciembre 2026.xlsx`: 59 filas con datos detectadas, valores ambiguos "II" identificados correctamente, sin dividir la columna "Otros".
+- `php artisan test --compact`: 61 pruebas, 216 aserciones, en verde (parser unitario, subida y validación de estructura, confirmación con creación real de colaboradores/sectores/activos, fila sin usuario, bloqueo por filas sin resolver, valores ambiguos, cancelación sin efectos, aviso de duplicados sin bloqueo, reutilización de sector entre filas, y permisos por rol).
+- `npm run build` y `vendor/bin/pint --dirty --format agent`: sin pendientes.
+- El Excel original en `importacion/` no se modificó ni se borró.
 
 ## Pendientes de entorno (no bloquean Fase 0)
 

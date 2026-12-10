@@ -58,6 +58,11 @@
                             <a class="nav-link {{ request()->routeIs('assignments.*') ? 'active' : '' }}" href="{{ route('assignments.index') }}">Asignaciones</a>
                         </li>
                     @endcan
+                    @can('viewAny', App\Models\ImportBatch::class)
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('imports.*') ? 'active' : '' }}" href="{{ route('imports.index') }}">Importar</a>
+                        </li>
+                    @endcan
                     @can('viewAny', App\Models\User::class)
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">Usuarios</a>

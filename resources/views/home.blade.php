@@ -68,6 +68,16 @@
                 </a>
             </div>
         @endcan
+        @can('viewAny', App\Models\ImportBatch::class)
+            <div class="col-12 col-md-4">
+                <a class="card text-decoration-none h-100" href="{{ route('imports.index') }}">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Importar desde Excel</h2>
+                        <p class="card-text text-muted mb-0">Cargar la planilla de equipos con revisión previa.</p>
+                    </div>
+                </a>
+            </div>
+        @endcan
         @can('viewAny', App\Models\AssetCategory::class)
             <div class="col-12 col-md-4">
                 <a class="card text-decoration-none h-100" href="{{ route('asset-categories.index') }}">
