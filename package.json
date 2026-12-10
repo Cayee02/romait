@@ -3,8 +3,10 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
-        "dev": "vite"
+        "build": "npm run icons:copy && vite build",
+        "dev": "npm run icons:copy && vite",
+        "icons:copy": "node scripts/copy-bootstrap-icons.mjs",
+        "postinstall": "node scripts/copy-bootstrap-icons.mjs"
     },
     "devDependencies": {
         "concurrently": "^10.0.3",
