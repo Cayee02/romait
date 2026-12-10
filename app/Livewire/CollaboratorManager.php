@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\AuditLog;
 use App\Models\Collaborator;
 use App\Models\Sector;
 use Illuminate\Support\Facades\Gate;
@@ -144,6 +145,8 @@ class CollaboratorManager extends Component
             'status' => 'inactive',
             'termination_date' => now()->toDateString(),
         ]);
+
+        AuditLog::record('collaborator.deactivated', Collaborator::class, $collaborator->id, null, ['pending_returns' => $pending]);
 
         if ($pending > 0) {
             $this->dispatch('notify', type: 'warning', message: "Colaborador desactivado. Tiene {$pending} activo(s) sin devolver: registrá la devolución desde Asignaciones.");

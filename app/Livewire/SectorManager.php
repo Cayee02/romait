@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\AuditLog;
 use App\Models\Sector;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -122,7 +123,9 @@ class SectorManager extends Component
             return;
         }
 
+        $oldValues = $sector->only(['name', 'description', 'is_active']);
         $sector->delete();
+        AuditLog::record('sector.deleted', Sector::class, $sectorId, $oldValues);
         $this->dispatch('notify', type: 'success', message: 'Sector eliminado.');
     }
 

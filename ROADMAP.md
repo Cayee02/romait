@@ -72,13 +72,14 @@ Estados: ⬜ Pendiente · 🟡 En progreso · ✅ Verificado
 **Aceptación:** administración puede conocer rápidamente disponibilidad y responsabilidad de cada activo.
 
 ## Fase 6 — Auditoría, respaldo y puesta en producción
-- ⬜ Registro de acciones sensibles.
-- ⬜ Revisión de permisos.
-- ⬜ Pruebas de concurrencia en asignaciones.
-- ⬜ Backups y procedimiento de restauración.
-- ⬜ Configuración producción HTTPS.
-- ⬜ Prueba de aceptación con datos reales revisados.
-- ⬜ Manual breve para operador.
+- ✅ Registro de acciones sensibles (`audit_logs`: altas/ediciones/bajas de usuarios, baja de sectores/categorías, retiro de activos, asignaciones, devoluciones, confirmación/cancelación de importación), con pantalla `/auditoria` de solo lectura para administradores (filtros por usuario, acción y fecha).
+- ✅ Revisión de permisos: policies existentes re-verificadas; la auditoría queda restringida a `admin` (`AuditLogPolicy`), probado en `AuditLogTest`.
+- ✅ Prueba de concurrencia en asignaciones: se agregó un test que fuerza la condición de carrera (el activo cambia de estado entre la selección y la confirmación) para ejercer el `lockForUpdate` + recomprobación dentro de la transacción.
+- ✅ Backups y procedimiento de restauración: comandos `backup:run` (vuelca MySQL con `mysqldump` y empaqueta `.env` + `storage/app/private` en un ZIP) y `backup:clean` (purga por retención, configurable con `--days` o `BACKUP_RETENTION_DAYS`), programados diariamente en `routes/console.php`. Probados manualmente en el entorno local (volcado real con `mysqldump` de Laragon) y con tests automatizados; procedimiento de restauración documentado en `docs/11-CHECKLIST-DESPLIEGUE.md`.
+- ✅ Configuración de producción: `AppServiceProvider` fuerza HTTPS (`URL::forceScheme`) cuando `APP_ENV=production`; variables y permisos documentados en el checklist de despliegue.
+- ✅ Checklist de despliegue (`docs/11-CHECKLIST-DESPLIEGUE.md`) y manual final para operador (`docs/09-MANUAL-OPERATIVO-BORRADOR.md`, ya cubre todos los módulos).
+- ✅ Suite completa ejecutada: 80 pruebas, 263 aserciones, en verde (ver `docs/10-DECISIONES-TECNICAS.md`).
+- ⬜ Prueba de aceptación con datos reales revisados por el usuario final (pendiente de que Roma Shopping la ejecute en el entorno de producción real).
 
 **Aceptación:** sistema listo para uso interno y con procedimiento de recuperación.
 

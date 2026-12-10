@@ -31,6 +31,7 @@
             ['route' => 'reports.index', 'pattern' => 'reports.*', 'icon' => 'bi-bar-chart-line', 'label' => 'Informes', 'show' => true],
             ['route' => 'imports.index', 'pattern' => 'imports.*', 'icon' => 'bi-file-earmark-spreadsheet', 'label' => 'Importar Excel', 'show' => $can('viewAny', App\Models\ImportBatch::class)],
             ['route' => 'users.index', 'pattern' => 'users.*', 'icon' => 'bi-person-gear', 'label' => 'Usuarios', 'show' => $can('viewAny', App\Models\User::class)],
+            ['route' => 'audit-logs.index', 'pattern' => 'audit-logs.*', 'icon' => 'bi-shield-check', 'label' => 'Auditoría', 'show' => $can('viewAny', App\Models\AuditLog::class)],
         ];
     @endphp
 

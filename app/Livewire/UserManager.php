@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -117,10 +118,13 @@ class UserManager extends Component
         }
 
         if ($this->editingId !== null) {
+            $oldValues = $user->only(['name', 'email', 'role', 'is_active']);
             $user->update($data);
+            AuditLog::record('user.updated', User::class, $user->id, $oldValues, $user->only(['name', 'email', 'role', 'is_active']));
             $this->dispatch('notify', type: 'success', message: 'Usuario actualizado correctamente.');
         } else {
-            User::create($data);
+            $newUser = User::create($data);
+            AuditLog::record('user.created', User::class, $newUser->id, null, $newUser->only(['name', 'email', 'role', 'is_active']));
             $this->dispatch('notify', type: 'success', message: 'Usuario creado correctamente.');
         }
 
@@ -152,7 +156,9 @@ class UserManager extends Component
             return;
         }
 
+        $oldValues = $user->only(['name', 'email', 'role', 'is_active']);
         $user->delete();
+        AuditLog::record('user.deleted', User::class, $userId, $oldValues);
         $this->dispatch('notify', type: 'success', message: 'Usuario eliminado.');
     }
 

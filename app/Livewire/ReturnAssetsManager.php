@@ -6,6 +6,7 @@ use App\Models\Asset;
 use App\Models\AssetMovement;
 use App\Models\Assignment;
 use App\Models\AssignmentItem;
+use App\Models\AuditLog;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -113,6 +114,11 @@ class ReturnAssetsManager extends Component
                 ]);
             }
         });
+
+        AuditLog::record('assignment.return_registered', Assignment::class, $assignmentId, null, [
+            'item_ids' => $selectedIds,
+            'conditions' => array_map(fn ($id) => $itemStates[$id]['condition'], $selectedIds),
+        ]);
 
         $this->dispatch('notify', type: 'success', message: 'Devolución registrada correctamente.');
 

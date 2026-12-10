@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\AssetCategory;
+use App\Models\AuditLog;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
@@ -122,7 +123,9 @@ class AssetCategoryManager extends Component
             return;
         }
 
+        $oldValues = $category->only(['name', 'description', 'is_active']);
         $category->delete();
+        AuditLog::record('asset_category.deleted', AssetCategory::class, $categoryId, $oldValues);
         $this->dispatch('notify', type: 'success', message: 'Categoría eliminada.');
     }
 

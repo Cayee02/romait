@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Asset;
 use App\Models\AssetMovement;
 use App\Models\Assignment;
+use App\Models\AuditLog;
 use App\Models\Collaborator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -214,6 +215,11 @@ class AssignmentManager extends Component
 
             return;
         }
+
+        AuditLog::record('assignment.created', Assignment::class, $assignment->id, null, [
+            'collaborator_id' => $assignment->collaborator_id,
+            'asset_ids' => $assetIds,
+        ]);
 
         $this->dispatch('notify', type: 'success', message: 'Asignación registrada correctamente.');
 

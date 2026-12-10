@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Asset;
 use App\Models\AssetCategory;
 use App\Models\AssetMovement;
+use App\Models\AuditLog;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -222,6 +223,7 @@ class AssetManager extends Component
             ]);
         });
 
+        AuditLog::record('asset.retired', Asset::class, $asset->id, ['current_status' => $previousStatus], ['current_status' => Asset::STATUS_RETIRED]);
         $this->dispatch('notify', type: 'success', message: 'Activo retirado.');
     }
 

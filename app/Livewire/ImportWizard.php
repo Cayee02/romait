@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Asset;
 use App\Models\AssetCategory;
 use App\Models\AssetMovement;
+use App\Models\AuditLog;
 use App\Models\Collaborator;
 use App\Models\ImportBatch;
 use App\Models\ImportRow;
@@ -217,6 +218,8 @@ class ImportWizard extends Component
             'cancelled_at' => now(),
         ]);
 
+        AuditLog::record('import.cancelled', ImportBatch::class, $this->batch->id);
+
         $this->dispatch('notify', type: 'success', message: 'Importación cancelada. No se modificó ningún dato.');
 
         $this->redirect(route('imports.index'));
@@ -333,6 +336,8 @@ class ImportWizard extends Component
                 'skipped_items_count' => $counters['skipped'],
             ]);
         });
+
+        AuditLog::record('import.confirmed', ImportBatch::class, $this->batch->id, null, $counters);
 
         $this->dispatch('notify', type: 'success', message: 'Importación confirmada correctamente.');
 

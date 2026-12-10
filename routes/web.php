@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ImportBatchController;
@@ -31,4 +32,5 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/importacion/nueva', [ImportBatchController::class, 'create'])->name('imports.create');
     Route::get('/importacion/{import}', [ImportBatchController::class, 'show'])->name('imports.show');
     Route::get('/usuarios', [HomeController::class, 'users'])->name('users.index');
+    Route::get('/auditoria', [AuditLogController::class, 'index'])->name('audit-logs.index');
 });

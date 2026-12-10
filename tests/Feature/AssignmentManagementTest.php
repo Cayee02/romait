@@ -75,6 +75,24 @@ class AssignmentManagementTest extends TestCase
         $this->assertDatabaseCount('assignments', 1);
     }
 
+    public function test_an_asset_that_became_unavailable_right_before_confirmation_is_rejected(): void
+    {
+        $collaborator = Collaborator::factory()->create();
+        $asset = Asset::factory()->create();
+
+        $component = Livewire::test(AssignmentManager::class)
+            ->call('selectCollaborator', $collaborator->id)
+            ->call('addAsset', $asset->id);
+
+        // Simula que otro usuario asignó el mismo activo entre la selección y la confirmación.
+        $asset->update(['current_status' => Asset::STATUS_ASSIGNED]);
+
+        $component->call('confirmAssign');
+
+        $this->assertDatabaseCount('assignments', 0);
+        $this->assertSame('assigned', $asset->fresh()->current_status);
+    }
+
     public function test_cannot_assign_without_selecting_collaborator_or_assets(): void
     {
         $asset = Asset::factory()->create();
